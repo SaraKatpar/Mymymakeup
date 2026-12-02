@@ -22,6 +22,7 @@ let toastTimer;
 let pending;
 let submitting = false;
 let bag = {};
+let completedOrder;
 try {
   const stored = JSON.parse(localStorage.getItem('mymy-bag') || '{}');
   bag = Object.fromEntries(Object.entries(stored).filter(([,quantity]) => Number.isInteger(quantity) && quantity > 0 && quantity <= 10));
@@ -40,6 +41,7 @@ function notify(message) {
 }
 function change(id, amount) {
   if (submitting) return;
+  completedOrder = undefined;
   const quantity = (bag[id] || 0) + amount;
   if (quantity > 10) return notify('You can add up to 10 of each shade.');
   if (quantity < 1) delete bag[id];
@@ -54,9 +56,15 @@ function renderBag() {
   const container = $('#bag-items');
   container.replaceChildren();
   $('#bag-count').textContent = rows.reduce((sum,p) => sum + bag[p.id],0);
-  $('#total').textContent = money(rows.reduce((sum,p) => sum + p.price * bag[p.id],0));
+  const activeTotal = rows.reduce((sum,p) => sum + p.price * bag[p.id],0);
+  $('#total').textContent = money(completedOrder?.total ?? activeTotal);
   checkout.hidden = !rows.length;
-  if (!rows.length) container.append(el('p','Your bag is empty.'));
+  if (!rows.length) {
+    if (completedOrder) {
+      container.append(el('p','You bought: ' + completedOrder.items.join(', ') + '.'));
+      status.textContent = 'Your total: ' + money(completedOrder.total) + ' · Cash-on-delivery order saved. Reference ' + completedOrder.reference + '.';
+    } else container.append(el('p','Your bag is empty.'));
+  }
   for (const product of rows) {
     const row = el('div','','bag-row');
     const title = el('div');
@@ -189,11 +197,16 @@ checkout.addEventListener('submit',async event=>{
     const response = await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Order could not be saved.');
+    completedOrder = {
+      items: data.items.map(item => catalog.find(product => product.id === item.id)?.name || item.id),
+      total: result.total,
+      reference: result.id.slice(0,8).toUpperCase()
+    };
     bag = {};
     try { localStorage.removeItem('mymy-bag'); } catch {}
     checkout.reset();
     pending = undefined;
-    status.textContent = 'Cash-on-delivery order saved. Reference ' + result.id.slice(0,8).toUpperCase() + '.';
+    status.textContent = 'Your total: ' + money(result.total) + ' · Cash-on-delivery order saved. Reference ' + completedOrder.reference + '.';
   } catch (error) {
     status.textContent = error.message === 'Failed to fetch' ? 'Connection interrupted. Try placing the order again.' : error.message;
   } finally {
