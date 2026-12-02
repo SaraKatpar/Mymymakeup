@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mymymakeup
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node render-server.mjs
+    autoDeploy: yes
+    healthCheckPath: /api/products
