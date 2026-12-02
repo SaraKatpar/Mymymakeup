@@ -1,1 +1,1 @@
-{"type":"module"}
+{"name":"mymymuplayp","private":true,"type":"module","scripts":{"start":"node local.mjs","test":"node --test","build":"node build.mjs"},"dependencies":{"@neondatabase/serverloss":"^1.0.2"}}
