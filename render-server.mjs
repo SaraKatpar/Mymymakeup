@@ -43,9 +43,15 @@ createServer(async (req,res) => {
       const address = typeof body.address === 'string' ? body.address.trim() : '';
       if (!customer || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || address.length < 8 || body.payment_method !== 'cod' || !Array.isArray(body.items) || !body.items.length) return json(res, 400, {error:'Enter valid delivery details and select a product.'});
       const id = typeof body.id === 'string' ? body.id : crypto.randomUUID();
-      const total = body.items.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0), 0);
-      if (usePostgres) await pool.query('INSERT INTO orders (id,customer,email,address,items,total,payment_method) VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7) ON CONFLICT (id) DO NOTHING',[id,customer,email,address,JSON.stringify(body.items),total,'cod']);
-      else sqlite.prepare('INSERT OR IGNORE INTO orders (id,customer,email,address,items,total,payment_method) VALUES (?,?,?,?,?,?,?)').run(id, customer, email, address, JSON.stringify(body.items), total, 'cod');
+      const ids = body.items.map(item => item?.id).filter(Boolean);
+      const catalogRows = usePostgres
+        ? (await pool.query('SELECT id, name, price FROM products WHERE id = ANY($1::text[])', [ids])).rows
+        : sqlite.prepare('SELECT id, name, price FROM products WHERE id IN (' + ids.map(() => '?').join(',') + ')').all(...ids);
+      const catalogMap = new Map(catalogRows.map(product => [product.id, product]));
+      const lines = body.items.map(item => { const product = catalogMap.get(item?.id); const quantity = Number(item?.quantity); if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) throw new Error('invalid item'); return {id: product.id, name: product.name, price: Number(product.price), quantity}; });
+      const total = lines.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      if (usePostgres) await pool.query('INSERT INTO orders (id,customer,email,address,items,total,payment_method) VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7) ON CONFLICT (id) DO NOTHING',[id,customer,email,address,JSON.stringify(lines),total,'cod']);
+      else sqlite.prepare('INSERT OR IGNORE INTO orders (id,customer,email,address,items,total,payment_method) VALUES (?,?,?,?,?,?,?)').run(id, customer, email, address, JSON.stringify(lines), total, 'cod');
       return json(res, 201, {id, total, payment_method:'cod'});
     }
     if (url.pathname === '/api/admin/orders' && req.method === 'GET') {
