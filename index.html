@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120e0d">
+<meta name="description" content="Discover MYMYMAKEUP color, evening skincare, and the virtual lipstick mirror.">
+<title>MYMYMAKEUP — The Amber Hour</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/editorial.css">
+<script type="module" src="/shop.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="MYMYMAKEUP home">MYMY<span>MAKEUP</span><i></i></a>
+  <nav aria-label="Main navigation"><a href="#collection/makeup" data-shop-category="Makeup">Makeup</a><a href="#collection/skincare" data-shop-category="Skincare">Skincare</a><a href="#studio">Mirror</a></nav>
+  <button class="bag" id="bag-button">Bag <span id="bag-count">0</span></button>
+</header>
+<main id="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art"></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> MYMYMAKEUP · COLOR AND CARE</p>
+      <h1 id="hero-title">The Amber<br><em>Hour.</em></h1>
+      <p class="intro">From burnished eye color to the last step of your evening skincare routine.</p>
+      <div class="actions"><a class="button solid" href="#atelier">Explore the collections</a></div>
+    </div>
+        <div class="hero-orbit" aria-label="Explore featured products">
+      <button class="orbit-product orbit-lip" data-story="Lips" type="button"><img src="/assets/afterhours.jpg" alt=""><span>Shop lips</span></button>
+      <button class="orbit-product orbit-skin" data-story="Skincare" type="button"><img src="/assets/amber-serum.jpg" alt=""><span>Shop skincare</span></button>
+      <a class="orbit-model" href="#studio"><img src="/assets/model.jpg" alt="Try lipstick on a model"><span>Try it on</span></a>
+    </div>
+    <div class="hero-caption">THE AMBER HOUR</div>
+    <div class="hero-line"></div>
+  </section>
+  <section class="motion-story" aria-labelledby="story-title">
+    <div class="story-copy"><p class="eyebrow">COLOR IN MOTION</p><h2 id="story-title">Made to <em>move.</em></h2><p>Explore shades that move with you.</p><a class="button solid" href="#studio">Try the shades</a></div>
+    <div class="story-stage">
+      <div class="story-portrait"><img src="/assets/hero.jpg" alt="Model wearing a deep lipstick shade"></div>
+      <button class="story-object lipstick" type="button" data-story="Lips" aria-label="Explore lipstick"><img src="/assets/afterhours.jpg" alt=""><span>Explore lips</span></button>
+      <button class="story-object serum" type="button" data-story="Skincare" aria-label="Explore skincare"><img src="/assets/amber-serum.jpg" alt=""><span>Explore skincare</span></button>
+    </div>
+  </section>
+  <section id="atelier" class="atelier" aria-labelledby="atelier-title">
+    <div data-reveal>
+      <p class="eyebrow">DISCOVER THE COLLECTIONS</p>
+      <h2 id="atelier-title">The <em>atelier.</em></h2>
+      <div id="category-index" class="category-index" aria-label="Preview a collection">
+        <button data-category="Lips" aria-pressed="true">Lips</button>
+        <button data-category="Eyes" aria-pressed="false">Eyes</button>
+        <button data-category="Cheeks" aria-pressed="false">Cheeks</button>
+        <button data-category="Face" aria-pressed="false">Face</button>
+        <button data-category="Skincare" aria-pressed="false">Skincare</button>
+        <button data-category="Sets" aria-pressed="false">Sets</button>
+      </div>
+    </div>
+    <div class="category-frame" data-reveal>
+      <div class="category-visual"><img id="category-image" src="/assets/hero.jpg" alt="" loading="lazy"></div>
+      <div class="category-detail"><div aria-live="polite"><strong id="category-title">Lips</strong><p id="category-description">Rosewood, cherry, and fig in satin and matte.</p></div><a id="shop-category" data-shop-category="Lips" class="button solid" href="#collection/lips">Shop lips</a></div>
+    </div>
+  </section>
+  <section class="collection section" id="collection">
+    <div class="section-head" data-reveal><div><p class="eyebrow">SHOP MYMYMAKEUP</p><h2 id="collection-title">Color <em>&amp; care.</em></h2></div><p id="collection-description">Explore the complete collection.</p></div>
+    <div class="catalog-bar"><div class="filters" aria-label="Filter products" id="filters"><button aria-pressed="true" data-category="All">All products</button><button aria-pressed="false" data-category="Makeup">Makeup</button><button aria-pressed="false" data-category="Lips">Lips</button><button aria-pressed="false" data-category="Eyes">Eyes</button><button aria-pressed="false" data-category="Cheeks">Cheeks</button><button aria-pressed="false" data-category="Face">Face</button><button aria-pressed="false" data-category="Skincare">Skincare</button><button aria-pressed="false" data-category="Sets">Sets</button></div>
+    <div class="catalog-controls"><label class="search"><span class="sr">Search products</span><input id="search" type="search" placeholder="Search the collection"></label><label><span class="sr">Sort products</span><select id="sort"><option value="featured">Featured</option><option value="price-up">Price low to high</option><option value="price-down">Price high to low</option><option value="name">Name A–Z</option></select></label></div></div>
+    <div id="products" class="grid" aria-live="polite"><p>Loading the collection…</p></div>
+  </section>
+  <section class="studio section" id="studio">
+    <div class="studio-copy"><p class="eyebrow">VIRTUAL LIPSTICK TRY-ON</p><h2>Meet your <em>mirror.</em></h2>
+      <p>See what a shade looks like on the model, in a selfie or on your camera. Your photos and video are processed on your device.</p>
+      <div class="source" aria-label="Try-on source">
+        <button id="sample" aria-pressed="true">Model</button><button id="upload" aria-pressed="false">Upload photo</button><button id="camera" aria-pressed="false">Use camera</button>
+        <input hidden id="file" type="file" accept="image/*">
+      </div>
+      <p class="shade-label">Lipstick shade</p><div class="swatches" id="swatches" aria-label="Lipstick shades"></div>
+      <div id="shade-name" class="shade-name"></div><p id="shade-note"></p>
+      <label class="intensity">Intensity <input id="intensity" type="range" min="0" max="100" value="78"><output id="intensity-value">78%</output></label>
+      <button id="add-shade" class="button solid" disabled>Add shade to bag</button>
+    </div>
+    <div class="mirror"><div class="mirror-top"><span>MYMY MIRROR</span><button id="compare" aria-pressed="false">Show before</button></div>
+      <div class="mirror-stage"><canvas id="preview" width="780" height="780" role="img" aria-label="Lipstick try-on result"></canvas><video id="video" muted playsinline hidden></video></div>
+      <p id="mirror-status" role="status">Loading model portrait…</p>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#home">MYMY<span>MAKEUP</span><i></i></a><span>MYMYMAKEUP · Concept collection</span><a href="#home">Back to top</a></footer>
+<dialog id="bag-dialog" aria-labelledby="bag-title">
+  <div class="dialog-head"><h2 id="bag-title">Your bag</h2><button class="close" id="close-bag" aria-label="Close bag">×</button></div>
+  <div id="bag-items"></div>
+  <div class="subtotal"><span>Subtotal</span><strong id="total">$0.00</strong></div>
+  <form id="checkout"><div class="checkout-head"><h3>Checkout</h3><p>Cash on delivery only. Pay when your order arrives.</p></div>
+    <label>Full name<input name="customer" autocomplete="name" maxlength="120" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Delivery address<textarea name="address" autocomplete="street-address" minlength="8" maxlength="400" required></textarea></label>
+    <input type="hidden" name="payment_method" value="cod">
+    <button type="submit" class="button solid">Place cash-on-delivery order</button>
+  </form>
+  <p id="order-status" role="status"></p>
+</dialog>
+<dialog id="product-dialog" aria-labelledby="product-dialog-title">
+  <div class="dialog-head"><h2 id="product-dialog-title">Product details</h2><button type="button" class="close" data-close aria-label="Close product details">×</button></div>
+  <div id="product-dialog-content"></div>
+</dialog>
+<dialog id="campaign-dialog" aria-labelledby="campaign-title">
+  <div class="campaign-head"><h2 id="campaign-title">The Amber <em>Hour.</em></h2><button type="button" class="button solid" data-close autofocus>Skip intro</button></div>
+  <div id="campaign-screen" class="campaign-screen"><p id="campaign-caption"></p></div>
+  <div class="campaign-reel">
+    <button id="campaign-play" class="button outline" type="button">Pause</button>
+    <progress id="campaign-progress" max="3" value="0" aria-label="Intro progress"></progress>
+  </div>
+</dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
