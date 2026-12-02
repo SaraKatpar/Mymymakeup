@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYMYMAKEUP · Orders</title>
+<style>
+body{margin:0;background:#17100d;color:#f8ead2;font-family:Arial,sans-serif;padding:32px}
+main{max-width:1100px;margin:auto}h1{font-weight:400;color:#f1c777}
+.card{background:#251915;border:1px solid #765638;border-radius:16px;padding:22px;margin:20px 0}
+input,button{font:inherit;padding:12px 14px;border-radius:9px;border:1px solid #765638;background:#120d0b;color:#fff}
+button{background:#c8954a;color:#1c100b;border:0;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid #493127;vertical-align:top}th{color:#e3b96d}.muted{color:#c9ad91}#message{min-height:20px;color:#e7a36a}
+</style>
+</head>
+<body><main>
+<h1>MYMYMAKEUP · Orders</h1>
+<section class="card" id="login"><p class="muted">Private store dashboard</p><input id="password" type="password" placeholder="Admin password" autocomplete="current-password"><button id="load">View orders</button><p id="message"></p></section>
+<section class="card" id="orders" hidden><button id="refresh">Refresh</button><p id="count" class="muted"></p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Customer</th><th>Contact</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script>
+const pass=document.querySelector('#password'), msg=document.querySelector('#message'), orders=document.querySelector('#orders'), rows=document.querySelector('#rows'), count=document.querySelector('#count');
+let token='';
+async function loadOrders(){msg.textContent='Loading…'; const r=await fetch('/api/admin/orders',{headers:{'x-admin-password':token}}); const data=await r.json(); if(!r.ok){msg.textContent=data.error||'Could not load orders'; return} msg.textContent=''; orders.hidden=false; count.textContent=data.orders.length+' order(s)'; rows.innerHTML=data.orders.map(o=>'<tr><td>'+new Date(o.created_at).toLocaleString()+'</td><td>'+esc(o.customer)+'</td><td>'+esc(o.email)+'</td><td>'+esc(o.address)+'</td><td>'+esc((o.items||[]).map(i=>(i.name||i.id)+' × '+i.quantity).join(', '))+'</td><td>PKR '+Number(o.total||0).toLocaleString()+'</td><td>'+esc(o.payment_method)+'</td></tr>').join('')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelector('#load').onclick=()=>{token=pass.value; if(token) loadOrders(); else msg.textContent='Enter your password.'};
+document.querySelector('#refresh').onclick=loadOrders;
+</script>
+</body></html>
